@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="ASCII Art Studio — a professional browser-based editor for drawing, painting and converting images to ASCII art. Works on iPad, tablet and desktop.">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="color-scheme" content="dark light">
+  <title>ASCII Art Studio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- ═══════════ Menu bar ═══════════ -->
+    <header id="menubar" class="menubar" role="menubar">
+      <div class="brand" title="ASCII Art Studio">
+        <pre class="brand-logo" aria-hidden="true">▄▀▀▀▄ ▄▀▀▀▄
+█▄▄▄█ █▄▄▄█
+█   █ █   █</pre>
+        <span class="brand-name">ASCII&nbsp;Art&nbsp;Studio</span>
+      </div>
+      <nav id="menus" class="menus" aria-label="Main menu"><!-- built by js/ui/menus.js --></nav>
+      <div class="menubar-actions">
+        <button id="btn-panel-toggle" class="icon-btn" title="Toggle side panel (Tab)" aria-label="Toggle side panel">▤</button>
+        <button id="btn-theme" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◑</button>
+      </div>
+    </header>
+
+    <!-- ═══════════ Tool options bar ═══════════ -->
+    <div id="options-bar" class="options-bar" role="toolbar" aria-label="Tool options"><!-- built by js/ui/toolbar.js --></div>
+
+    <div id="workspace" class="workspace">
+      <!-- ═══════════ Tool rail ═══════════ -->
+      <aside id="tool-rail" class="tool-rail" role="toolbar" aria-label="Tools"><!-- built by js/ui/toolbar.js --></aside>
+
+      <!-- ═══════════ Viewport ═══════════ -->
+      <main id="viewport-wrap" class="viewport-wrap">
+        <div id="viewport" class="viewport">
+          <canvas id="grid-canvas" aria-label="ASCII canvas"></canvas>
+          <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+          <div id="drop-hint" class="drop-hint" hidden>Drop image to convert to ASCII</div>
+        </div>
+        <div class="zoom-controls">
+          <button id="zoom-out" class="icon-btn" title="Zoom out (−)">−</button>
+          <button id="zoom-level" class="zoom-level" title="Reset zoom (0)">100%</button>
+          <button id="zoom-in" class="icon-btn" title="Zoom in (+)">+</button>
+          <button id="zoom-fit" class="icon-btn" title="Fit to view (1)">⤢</button>
+        </div>
+      </main>
+
+      <!-- ═══════════ Side panel ═══════════ -->
+      <aside id="side-panel" class="side-panel" aria-label="Studio panels">
+        <div class="panel-scroll">
+          <!-- COLOR -->
+          <section class="panel" id="panel-color" data-open="true">
+            <header class="panel-head" data-toggle="panel-color"><span class="panel-title">▮ Color</span><span class="panel-chev">▾</span></header>
+            <div class="panel-body">
+              <div class="color-picker" id="color-picker">
+                <div class="sv-wrap">
+                  <canvas id="sv-canvas" width="220" height="140"></canvas>
+                  <div id="sv-cursor" class="sv-cursor"></div>
+                </div>
+                <div class="hue-strip"><canvas id="hue-canvas" width="220" height="16"></canvas><div id="hue-cursor" class="strip-cursor"></div></div>
+                <div class="alpha-strip"><canvas id="alpha-canvas" width="220" height="16"></canvas><div id="alpha-cursor" class="strip-cursor"></div></div>
+                <div class="color-fields">
+                  <div class="swatch-pair">
+                    <label class="swatch swatch-fg" id="swatch-fg" title="Primary color — paint with left click / one finger"><input type="color" id="fg-native" value="#ffffff" aria-label="Primary color"></label>
+                    <label class="swatch swatch-bg" id="swatch-bg" title="Secondary color — right click / two fingers; gradient end"><input type="color" id="bg-native" value="#000000" aria-label="Secondary color"></label>
+                  </div>
+                  <div class="hex-row">
+                    <input type="text" id="hex-input" class="hex-input" spellcheck="false" maxlength="9" value="#ffffff" aria-label="Hex color">
+                    <input type="text" id="alpha-input" class="alpha-input" spellcheck="false" maxlength="3" value="ff" title="Alpha (hex)" aria-label="Alpha">
+                  </div>
+                  <div class="rgb-row">
+                    <label>R<input type="number" id="in-r" min="0" max="255" value="255"></label>
+                    <label>G<input type="number" id="in-g" min="0" max="255" value="255"></label>
+                    <label>B<input type="number" id="in-b" min="0" max="255" value="255"></label>
+                  </div>
+                </div>
+                <div class="recent-row" id="recent-colors" title="Recent colors"></div>
+                <div class="palette-block">
+                  <div class="palette-head">
+                    <select id="palette-select" aria-label="Palette"></select>
+                    <button id="palette-add" class="mini-btn" title="Add current color to palette">＋</button>
+                    <button id="palette-del" class="mini-btn" title="Remove selected swatch">×</button>
+                  </div>
+                  <div class="swatch-grid" id="palette-grid" role="listbox" aria-label="Palette swatches"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LAYERS -->
+          <section class="panel" id="panel-layers" data-open="true">
+            <header class="panel-head" data-toggle="panel-layers"><span class="panel-title">▮ Layers</span><span class="panel-chev">▾</span></header>
+            <div class="panel-body">
+              <div class="layer-controls">
+                <button id="layer-add" class="mini-btn" title="New layer">＋</button>
+                <button id="layer-dup" class="mini-btn" title="Duplicate layer">⧉</button>
+                <button id="layer-up" class="mini-btn" title="Move up">▲</button>
+                <button id="layer-down" class="mini-btn" title="Move down">▼</button>
+                <button id="layer-merge" class="mini-btn" title="Merge down">▼▣</button>
+                <button id="layer-flat" class="mini-btn" title="Flatten image">▤</button>
+                <button id="layer-del" class="mini-btn danger" title="Delete layer">×</button>
+              </div>
+              <div class="layer-opacity">
+                <label>Opacity <span id="layer-opacity-val">100%</span></label>
+                <input type="range" id="layer-opacity" min="0" max="100" value="100">
+              </div>
+              <ul id="layer-list" class="layer-list" role="listbox"><!-- built by js/ui/panels.js --></ul>
+              <div class="layer-actions-row">
+                <button id="layer-add-image" class="wide-btn" title="Import an image as a new layer">＋ Image layer</button>
+                <button id="layer-img2ascii" class="wide-btn" title="Convert selected image layer to ASCII cells">⇄ To ASCII</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHARACTERS -->
+          <section class="panel" id="panel-chars" data-open="false">
+            <header class="panel-head" data-toggle="panel-chars"><span class="panel-title">▮ Characters</span><span class="panel-chev">▾</span></header>
+            <div class="panel-body">
+              <div class="char-current">
+                <div id="char-preview" class="char-preview">#</div>
+                <div class="char-meta">
+                  <select id="charset-select" aria-label="Character set"></select>
+                  <label class="check"><input type="checkbox" id="brush-char-follow" checked> follow brush</label>
+                </div>
+              </div>
+              <div id="char-grid" class="char-grid" role="listbox" aria-label="Character palette"></div>
+              <details class="custom-charset">
+                <summary>Custom ramp</summary>
+                <textarea id="custom-ramp" rows="2" spellcheck="false" placeholder="e.g. @%#*+=-:. "></textarea>
+                <button id="custom-ramp-apply" class="wide-btn">Use ramp</button>
+              </details>
+            </div>
+          </section>
+
+          <!-- HISTORY -->
+          <section class="panel" id="panel-history" data-open="false">
+            <header class="panel-head" data-toggle="panel-history"><span class="panel-title">▮ History</span><span class="panel-chev">▾</span></header>
+            <div class="panel-body">
+              <div class="history-actions">
+                <button id="hist-undo" class="wide-btn">↩ Undo</button>
+                <button id="hist-redo" class="wide-btn">↪ Redo</button>
+              </div>
+              <ul id="history-list" class="history-list"><!-- built by js/ui/panels.js --></ul>
+            </div>
+          </section>
+
+          <!-- REFERENCE -->
+          <section class="panel" id="panel-reference" data-open="false">
+            <header class="panel-head" data-toggle="panel-reference"><span class="panel-title">▮ Reference image</span><span class="panel-chev">▾</span></header>
+            <div class="panel-body">
+              <button id="ref-load" class="wide-btn">＋ Load reference…</button>
+              <div class="ref-controls" id="ref-controls" hidden>
+                <label class="check"><input type="checkbox" id="ref-visible" checked> visible</label>
+                <label>Opacity <span id="ref-opacity-val">50%</span></label>
+                <input type="range" id="ref-opacity" min="0" max="100" value="50">
+                <label>Scale <span id="ref-scale-val">100%</span></label>
+                <input type="range" id="ref-scale" min="10" max="400" value="100">
+                <div class="ref-btn-row">
+                  <button id="ref-flip" class="mini-btn" title="Flip horizontal">⇋</button>
+                  <button id="ref-center" class="mini-btn" title="Center">⊹</button>
+                  <button id="ref-clear" class="mini-btn danger" title="Remove reference">×</button>
+                </div>
+                <p class="hint">Use the <b>Reference</b> tool to drag it around the canvas.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ═══════════ Status bar ═══════════ -->
+    <footer id="statusbar" class="statusbar">
+      <span id="st-coords" class="st-cell">—</span>
+      <span id="st-selection" class="st-cell"></span>
+      <span id="st-doc" class="st-cell"></span>
+      <span id="st-tool" class="st-cell st-tool"></span>
+      <span class="st-spacer"></span>
+      <span id="st-saved" class="st-cell st-saved" title="Autosave status"></span>
+      <span id="st-zoom" class="st-cell">100%</span>
+    </footer>
+  </div>
+
+  <!-- ═══════════ Overlay roots ═══════════ -->
+  <div id="menu-root"></div>
+  <div id="dialog-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <input type="file" id="file-input" hidden>
+
+  <!-- ═══════════ Scripts (classic, file:// friendly) ═══════════ -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/events.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/color/color.js"></script>
+  <script src="js/color/palettes.js"></script>
+  <script src="js/color/gradients.js"></script>
+  <script src="js/ascii/charsets.js"></script>
+  <script src="js/engine/gridops.js"></script>
+  <script src="js/engine/document.js"></script>
+  <script src="js/engine/selection.js"></script>
+  <script src="js/core/history.js"></script>
+  <script src="js/ascii/imageToAscii.js"></script>
+  <script src="js/engine/renderer.js"></script>
+  <script src="js/tools/tools.js"></script>
+  <script src="js/io/export.js"></script>
+  <script src="js/io/import.js"></script>
+  <script src="js/ui/menus.js"></script>
+  <script src="js/ui/dialogs.js"></script>
+  <script src="js/ui/toolbar.js"></script>
+  <script src="js/ui/panels.js"></script>
+  <script src="js/ui/shortcuts.js"></script>
+  <script src="js/ui/viewport.js"></script>
+  <script src="js/ui/toasts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

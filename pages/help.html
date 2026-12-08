@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>User guide — ASCII Art Studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .page { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+    .page-header h1 pre { margin: 0; font-family: var(--font-mono); font-size: 5px; line-height: 5.5px; color: var(--accent); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--accent); text-decoration: none; font-size: 13px;
+      padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px;
+    }
+    .nav-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .nav-links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .doc-section {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 24px; margin-bottom: 16px;
+    }
+    .doc-section h2 {
+      margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .doc-section h2 .num {
+      font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+      background: var(--accent-soft); width: 26px; height: 26px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 6px; flex-shrink: 0;
+    }
+    .doc-section h3 { margin: 16px 0 8px; font-size: 13.5px; color: var(--text); }
+    .doc-section p, .doc-section li { color: var(--text-dim); line-height: 1.7; font-size: 13.5px; }
+    .doc-section ul { padding-left: 20px; margin: 6px 0; }
+    .doc-section li { margin-bottom: 4px; }
+    .doc-section li::marker { color: var(--accent); }
+    .kbd {
+      display: inline-block; font-family: var(--font-mono); font-size: 11px;
+      background: var(--bg); border: 1px solid var(--border); border-bottom-width: 2px;
+      border-radius: 4px; padding: 1px 6px; color: var(--text); min-width: 20px; text-align: center;
+    }
+    table.sh { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+    table.sh td { padding: 6px 8px; border-bottom: 1px solid var(--border-soft); color: var(--text-dim); }
+    table.sh td:first-child { white-space: nowrap; color: var(--text); }
+    footer.page-foot {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--text-faint); font-size: 12.5px; text-align: center; line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>
+        <pre aria-hidden="true">▄▀▀▀▄ ▄▀▀▀▄
+█▄▄▄█ █▄▄▄█
+█   █ █   █</pre>
+        User guide
+      </h1>
+      <nav class="nav-links">
+        <a class="primary" href="../index.html">← Open Studio</a>
+        <a href="changelog.html">Release notes</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="doc-section">
+      <h2><span class="num">1</span>Getting started</h2>
+      <p>ASCII Art Studio opens with a 120×40 transparent document. Everything runs locally in your browser — nothing is uploaded.</p>
+      <ul>
+        <li><b>Pick a tool</b> from the left rail (each shows its keyboard letter).</li>
+        <li><b>Choose a character</b> in the Characters panel, or click the ramp shortcuts in the tool options bar.</li>
+        <li><b>Pick colors</b> in the Color panel — the outlined swatch is primary (paint), the other is secondary (right-click paint and gradient end).</li>
+        <li><b>Draw</b> with mouse, finger or stylus. On iPad, pinch to zoom and drag with two fingers to pan.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">2</span>Tools &amp; brushes</h2>
+      <table class="sh">
+        <tr><td>Brush <span class="kbd">B</span></td><td>Soft/hard round or square brush with size, hardness and auto size/opacity dynamics</td></tr>
+        <tr><td>Pencil <span class="kbd">P</span></td><td>Hard single-character stroke</td></tr>
+        <tr><td>Marker <span class="kbd">Shift+M</span></td><td>Chisel stroke that follows movement direction</td></tr>
+        <tr><td>Airbrush <span class="kbd">A</span></td><td>Spray with density falloff</td></tr>
+        <tr><td>Pattern <span class="kbd">T</span></td><td>Cycles through the active character ramp while drawing</td></tr>
+        <tr><td>Eraser <span class="kbd">E</span></td><td>Clears cells to blank</td></tr>
+        <tr><td>Fill <span class="kbd">F</span></td><td>Flood fill with tolerance; sample color, char, or both</td></tr>
+        <tr><td>Gradient <span class="kbd">G</span></td><td>Drag a rect; fills with primary→secondary (linear or radial)</td></tr>
+        <tr><td>Line / Rect / Ellipse <span class="kbd">L R O</span></td><td>Shapes — hold <span class="kbd">Shift</span> to constrain, <span class="kbd">Alt</span> to fill</td></tr>
+        <tr><td>Text <span class="kbd">X</span></td><td>Click and type; <span class="kbd">Enter</span> = newline, <span class="kbd">Esc</span> = commit</td></tr>
+        <tr><td>Eyedropper <span class="kbd">I</span></td><td>Pick color + character (hold <span class="kbd">Shift</span> for secondary)</td></tr>
+        <tr><td>Marquee / Lasso / Wand <span class="kbd">M S W</span></td><td>Selection tools — see below</td></tr>
+        <tr><td>Move <span class="kbd">V</span></td><td>Drag selected pixels or the reference image</td></tr>
+        <tr><td>Hand <span class="kbd">H</span></td><td>Pan the canvas (or hold <span class="kbd">Space</span> with any tool)</td></tr>
+      </table>
+      <h3>Auto size &amp; auto opacity</h3>
+      <p>Enable in the tool options bar. Both are driven by stroke velocity: move faster and the stroke thins and lightens — like a pressure-sensitive pen. Works with mouse, touch and stylus.</p>
+      <h3>Brush size</h3>
+      <p><span class="kbd">[</span> and <span class="kbd">]</span> resize the brush; <span class="kbd">Alt+1…5</span> jumps to presets. The <b>−/+ </b> buttons in the options bar work too.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">3</span>Selections</h2>
+      <ul>
+        <li><b>Marquee</b> — drag a rectangle. <span class="kbd">Shift</span> adds, <span class="kbd">Alt</span> subtracts.</li>
+        <li><b>Lasso</b> — draw a freehand loop around the area you want.</li>
+        <li><b>Magic wand</b> — click to select contiguous cells of similar color. Tune <i>Tolerance</i>, <i>Sample</i> (color/char/both) and <i>Contiguous</i> in the options bar.</li>
+        <li>With a selection active, paint, fill and filters only touch selected cells.</li>
+        <li><span class="kbd">Ctrl/⌘+A</span> select all · <span class="kbd">Ctrl/⌘+D</span> deselect · <span class="kbd">Ctrl/⌘+Shift+I</span> invert.</li>
+        <li><b>Move tool</b> lifts selected pixels — drag them, then press <span class="kbd">Enter</span> or start a new selection to stamp them down.</li>
+        <li><b>Copy / Cut / Paste</b> (<span class="kbd">Ctrl/⌘+C X V</span>) work on the selection; paste appears as a floating block you can position.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">4</span>Layers</h2>
+      <ul>
+        <li>Layers stack bottom→top in the right panel. Click to activate, double-click to rename.</li>
+        <li>Use the eye to hide, the lock to protect, and the slider for opacity.</li>
+        <li><b>＋ Image layer</b> places a photo in the stack; <b>⇄ To ASCII</b> converts the selected image layer into characters.</li>
+        <li><b>Merge down</b> combines with the layer beneath; <b>Flatten</b> collapses everything (image layers are rasterized to characters).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">5</span>Image → ASCII</h2>
+      <p><span class="kbd">Ctrl/⌘+I</span> or <b>File ▸ Image → ASCII</b>. Drop an image, then tune:</p>
+      <ul>
+        <li><b>Width</b> — output columns (aspect is preserved using the cell aspect setting).</li>
+        <li><b>Ramp</b> — 14 presets from standard ASCII to braille density.</li>
+        <li><b>Dithering</b> — none, Bayer 8×8, or Floyd–Steinberg for photos.</li>
+        <li><b>Brightness / Contrast / Gamma</b> — tone mapping before quantization.</li>
+        <li><b>Keep colors</b> — paint each cell with the source pixel color.</li>
+      </ul>
+      <p>Choose <i>Add as new layer</i> to keep your current art, or <i>Replace document</i> for a fresh canvas. You can also drag an image anywhere onto the window.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">6</span>Reference images</h2>
+      <p><b>File ▸ Load reference</b> (or the Reference panel) puts a semi-transparent image behind your art. Adjust opacity/scale in the panel, then use the <b>Reference tool</b> to drag it. It never exports — it's only for tracing.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">7</span>Colors, palettes &amp; gradients</h2>
+      <ul>
+        <li>HSV square + hue + alpha strips, hex <span class="kbd">#rrggbb</span> (add 2 hex digits for alpha), RGB fields.</li>
+        <li>Double-click the swatch pair to swap primary/secondary.</li>
+        <li>Palettes: ANSI 16/256, grayscale, mono ink, retro terminal, Game Boy, C64, Solarized, web core — plus <b>My palette</b> where you can add your own colors (right-click a swatch to remove).</li>
+        <li>Recent colors appear under the picker automatically.</li>
+        <li>The <b>Gradient</b> tool paints primary→secondary across the drag rectangle or the current selection.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">8</span>Filters</h2>
+      <p>The <b>Filter</b> menu transforms the active layer (or just the selection): invert colors or characters, grayscale, brightness/contrast, randomize, densify/sparse (walk the density ramp), flip, rotate, and quantize to any palette.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">9</span>Save, export &amp; import</h2>
+      <h3>Projects</h3>
+      <p><span class="kbd">Ctrl/⌘+S</span> downloads a <b>.aa.json</b> project (layers, names, image layers). Re-open via <b>File ▸ Open/Import</b>. Autosave keeps a copy in this browser and offers to restore on next visit.</p>
+      <h3>Exports — <span class="kbd">Ctrl/⌘+E</span></h3>
+      <table class="sh">
+        <tr><td>PNG</td><td>Rendered art at 1×/2×/4× with transparent or solid background</td></tr>
+        <tr><td>SVG</td><td>Vector text runs with per-run colors</td></tr>
+        <tr><td>TXT</td><td>Plain characters — paste into any terminal or editor</td></tr>
+        <tr><td>ANSI</td><td>24-bit truecolor escape codes for terminals</td></tr>
+        <tr><td>HTML</td><td>Standalone styled page you can host anywhere</td></tr>
+        <tr><td>JSON</td><td>Full project file</td></tr>
+      </table>
+      <p>Every format can also be <b>copied to the clipboard</b> instead of downloaded. “Selection only” exports just the selected bounds.</p>
+      <h3>Imports</h3>
+      <p>Drag &amp; drop or paste: <b>.aa.json</b> projects, <b>.txt</b> plain art, <b>ANSI</b> colored text, and images (→ convert, layer, or reference).</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">10</span>Keyboard shortcuts</h2>
+      <table class="sh">
+        <tr><td><span class="kbd">B P A E T</span></td><td>Brush · Pencil · Airbrush · Eraser · Pattern</td></tr>
+        <tr><td><span class="kbd">F G L R O</span></td><td>Fill · Gradient · Line · Rect · Ellipse</td></tr>
+        <tr><td><span class="kbd">W S M V I X</span></td><td>Wand · Lasso · Marquee · Move · Picker · Text</td></tr>
+        <tr><td><span class="kbd">[ ]</span></td><td>Brush size down / up</td></tr>
+        <tr><td><span class="kbd">' ;</span></td><td>Cycle characters in active set</td></tr>
+        <tr><td><span class="kbd">Ctrl/⌘ Z · Y</span></td><td>Undo · Redo</td></tr>
+        <tr><td><span class="kbd">Ctrl/⌘ C X V</span></td><td>Copy · Cut · Paste selection</td></tr>
+        <tr><td><span class="kbd">Ctrl/⌘ A D</span></td><td>Select all · Deselect</td></tr>
+        <tr><td><span class="kbd">1 0 + −</span></td><td>Fit view · 100% · Zoom</td></tr>
+        <tr><td><span class="kbd">Space</span>+drag</td><td>Pan (any tool)</td></tr>
+        <tr><td><span class="kbd">Tab</span></td><td>Toggle side panel</td></tr>
+        <tr><td><span class="kbd">Alt+1…5</span></td><td>Brush size presets</td></tr>
+        <tr><td><span class="kbd">Alt</span>+click</td><td>Eyedropper while painting</td></tr>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">11</span>iPad &amp; touch tips</h2>
+      <ul>
+        <li>One finger draws; <b>pinch</b> zooms; <b>two-finger drag</b> pans.</li>
+        <li>Apple Pencil pressure is supported by the browser; velocity dynamics work even without a pencil.</li>
+        <li>Right-click actions (secondary color) are available via the Color panel swatches on touch devices.</li>
+        <li>The side panel collapses automatically on narrow screens — use the <b>▤</b> button in the header.</li>
+        <li>Add the studio to your Home Screen for a full-screen app experience.</li>
+      </ul>
+    </section>
+
+    <footer class="page-foot">
+      ASCII Art Studio v1.0 · <a href="changelog.html" style="color:var(--accent)">Release notes</a> ·
+      <a href="../index.html" style="color:var(--accent)">Back to the studio</a>
+    </footer>
+  </div>
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('aa-studio:settings') || '{}');
+      document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', s.theme === 'light' ? '#f6f8fa' : '#0d1117');
+    } catch (e) {}
+  </script>
+</body>
+</html>

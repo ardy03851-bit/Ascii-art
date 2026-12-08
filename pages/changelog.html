@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>Release notes — ASCII Art Studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-header h1 pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 5px;
+      line-height: 5.5px;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .nav-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .nav-links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .intro { color: var(--text-dim); line-height: 1.7; margin: 0 0 28px; font-size: 14.5px; }
+    footer.page-foot {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text-faint);
+      font-size: 12.5px;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>
+        <pre aria-hidden="true">▄▀▀▀▄ ▄▀▀▀▄
+█▄▄▄█ █▄▄▄█
+█   █ █   █</pre>
+        Release notes
+      </h1>
+      <nav class="nav-links">
+        <a class="primary" href="../index.html">← Open Studio</a>
+        <a href="help.html">User guide</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <p class="intro">
+      Every change to ASCII Art Studio lands here. Versions follow
+      <b>major.minor.patch</b>; anything tagged <span class="cl-tag new">new</span> is a feature,
+      <span class="cl-tag improve">improve</span> polishes existing behaviour, and
+      <span class="cl-tag fix">fix</span> is a bug fix.
+    </p>
+
+    <div id="changelog">
+      <div class="changelog-entry">
+        <h4><span class="cl-ver">v1.0.0</span><span class="cl-date">7 December 2026</span></h4>
+        <ul>
+          <li><span class="cl-tag new">new</span>Full drawing engine — brush, pencil, marker, airbrush, pattern brush and eraser with size, hardness, shape and opacity controls</li>
+          <li><span class="cl-tag new">new</span>Auto size &amp; auto opacity dynamics driven by stroke velocity for a natural pen feel</li>
+          <li><span class="cl-tag new">new</span>Selection suite — rectangular marquee, freehand lasso, magic wand (tolerance, contiguous/global, color/char sampling)</li>
+          <li><span class="cl-tag new">new</span>Layer system with visibility, opacity, lock, rename, reorder, merge down, flatten and image layers</li>
+          <li><span class="cl-tag new">new</span>Full HSV color picker with alpha, hex/RGB fields, recent colors and nine built-in palettes (ANSI 16/256, grayscale, retro, C64, Solarized …) plus a custom user palette</li>
+          <li><span class="cl-tag new">new</span>Gradient tool — linear &amp; radial, adjustable angle, primary → secondary colors, ten presets</li>
+          <li><span class="cl-tag new">new</span>Image → ASCII converter with 14 ramps, brightness/contrast/gamma, Bayer &amp; Floyd–Steinberg dithering, color keep/mono modes and live preview</li>
+          <li><span class="cl-tag new">new</span>Reference image overlay with opacity, scale, flip and a dedicated drag tool for tracing</li>
+          <li><span class="cl-tag new">new</span>Exports — PNG (1×/2×/4×), SVG, plain TXT, ANSI truecolor, standalone HTML, JSON project; clipboard copy as text / HTML / PNG</li>
+          <li><span class="cl-tag new">new</span>Imports — JSON projects, plain text, ANSI colored art, images via drag-drop or paste</li>
+          <li><span class="cl-tag new">new</span>Filters — invert colors/characters, grayscale, brightness, contrast, randomize, densify/sparse ramp walk, flip H/V, rotate 90°, palette quantize</li>
+          <li><span class="cl-tag new">new</span>Shape tools (line, rectangle, ellipse) with shift-constrain and fill toggle; text tool; eyedropper; flood fill with tolerance</li>
+          <li><span class="cl-tag new">new</span>11 character sets including braille, blocks, box-drawing and custom ramps</li>
+          <li><span class="cl-tag new">new</span>Undo/redo with history panel (click any entry to jump), autosave to browser storage with restore prompt</li>
+          <li><span class="cl-tag new">new</span>Touch-first viewport — pinch zoom, two-finger pan, Apple Pencil / stylus ready, responsive layout down to phone width</li>
+          <li><span class="cl-tag new">new</span>Dark &amp; light themes, ASCII-art logo and favicons, in-app release notes, user guide and About pages</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="page-foot">
+      ASCII Art Studio · runs entirely in your browser · no telemetry<br>
+      <a href="../index.html" style="color:var(--accent)">Back to the studio</a>
+    </footer>
+  </div>
+  <script src="../js/core/utils.js"></script>
+  <script>
+    // Apply stored theme on static pages
+    try {
+      const s = JSON.parse(localStorage.getItem('aa-studio:settings') || '{}');
+      document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', s.theme === 'light' ? '#f6f8fa' : '#0d1117');
+    } catch (e) {}
+  </script>
+</body>
+</html>
