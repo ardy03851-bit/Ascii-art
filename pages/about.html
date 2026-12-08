@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>About — ASCII Art Studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .page { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; text-align: center; }
+    .about-logo {
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.2;
+      color: var(--accent); white-space: pre; margin: 0 0 20px; user-select: none;
+    }
+    h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .ver { color: var(--text-faint); font-size: 13px; margin-bottom: 24px; }
+    .lead { color: var(--text-dim); line-height: 1.8; font-size: 14.5px; margin: 0 0 28px; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; text-align: left; margin-bottom: 30px;
+    }
+    .feature {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px; font-size: 13px;
+    }
+    .feature b { display: block; margin-bottom: 4px; color: var(--text); }
+    .feature span { color: var(--text-dim); line-height: 1.5; }
+    .feature .ic { font-family: var(--font-mono); color: var(--accent); margin-right: 6px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--accent); text-decoration: none; font-size: 13.5px;
+      padding: 8px 18px; border: 1px solid var(--border); border-radius: 22px;
+    }
+    .nav-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .nav-links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .fine { margin-top: 34px; color: var(--text-faint); font-size: 12px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <pre class="about-logo" aria-hidden="true"> █████╗ ██╗     ███████╗██████╗
+██╔══██╗██║     ██╔════╝██╔══██╗
+███████║██║     █████╗  ██████╔╝
+██╔══██║██║     ██╔══╝  ██╔══██╗
+██║  ██║███████╗███████╗██║  ██║
+╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝</pre>
+    <h1>ASCII Art Studio</h1>
+    <div class="ver">Version 1.0.0 · December 2026</div>
+
+    <p class="lead">
+      A professional, browser-based studio for drawing, painting and converting
+      images into ASCII art. Built to feel at home on desktop and iPad alike —
+      with a serious toolset and zero dependencies on external servers.
+    </p>
+
+    <div class="features">
+      <div class="feature"><b><span class="ic">✐</span>12+ brushes</b><span>Brush, pencil, marker, airbrush, pattern, eraser, fill, gradient, shapes, text &amp; more</span></div>
+      <div class="feature"><b><span class="ic">✧</span>Smart selection</b><span>Marquee, freehand lasso and magic wand with tolerance</span></div>
+      <div class="feature"><b><span class="ic">▮</span>Layers</b><span>Opacity, lock, merge, flatten and image layers</span></div>
+      <div class="feature"><b><span class="ic">◈</span>Color &amp; gradients</b><span>HSV picker, alpha, ANSI palettes, custom swatches, gradients</span></div>
+      <div class="feature"><b><span class="ic">⇄</span>Image → ASCII</b><span>14 ramps, dithering, tone controls, color modes</span></div>
+      <div class="feature"><b><span class="ic">↗</span>Export anywhere</b><span>PNG · SVG · TXT · ANSI · HTML · JSON + clipboard</span></div>
+    </div>
+
+    <nav class="nav-links">
+      <a class="primary" href="../index.html">Open the studio</a>
+      <a href="help.html">User guide</a>
+      <a href="changelog.html">Release notes</a>
+      <a href="https://github.com/ardy03851-bit/Ascii-art" target="_blank" rel="noopener">Repository</a>
+    </nav>
+
+    <div class="fine">
+      Your artwork never leaves your device. No accounts, no telemetry, no uploads.<br>
+      ASCII Art Studio is free and open source.
+    </div>
+  </div>
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('aa-studio:settings') || '{}');
+      document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+    } catch (e) {}
+  </script>
+</body>
+</html>

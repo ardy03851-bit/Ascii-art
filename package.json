@@ -1,0 +1,21 @@
+{
+  "name": "ascii-art-studio",
+  "version": "1.0.0",
+  "description": "Professional web-based ASCII art studio — draw, paint and convert images to ASCII on any device.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "node tests/e2e.js",
+    "test:all": "node --test tests/unit.test.js && node tests/e2e.js"
+  },
+  "keywords": [
+    "ascii",
+    "ascii-art",
+    "editor",
+    "art",
+    "canvas"
+  ],
+  "license": "MIT"
+}
